@@ -1,14 +1,9 @@
-````markdown
 # ExtractLongSTRs
 
-This C++ program identifies sequencing reads from a CRAM (or BAM) file likely to be derived from long alleles of short tandem repeats (STRs). The approach is similar to [ExpansionHunter Denovo](https://github.com/Illumina/ExpansionHunterDenovo) (Dolzhenko et al. 2020) with a few optimizations to improve computational efficency. In brief, the program scans all reads (regardless of mapping location) for evidence of periodicity and identifies highly repetitive reads (at most 10 mismatches between base i and base i+k for some period k between 2-6bp). Sequence and alignment information about these reads is recorded to an output file for downstream processing.
+This C++ program identifies sequencing reads from a CRAM (or BAM) file likely to be derived from long alleles of short tandem repeats (STRs). The approach is similar to [ExpansionHunter Denovo](https://github.com/Illumina/ExpansionHunterDenovo) (Dolzhenko et al. 2020) with a few optimizations to improve computational efficency. In brief, the `extractLongSTRs` program scans all reads (regardless of mapping location) for evidence of periodicity and identifies highly repetitive reads (at most 10 mismatches between base `i` and base `i+k` for some period `k` between 2-6bp). Sequence and alignment information about these reads is recorded to an output file for downstream processing.
 
-Details are provided in a forthcoming revision of the following manuscript:
-```
-Hujoel et al. bioRxiv, https://doi.org/10.1101/2024.11.25.625248
-```
+Details are provided in a forthcoming revision of our manuscript, [Hujoel et al. bioRxiv](https://doi.org/10.1101/2024.11.25.625248).
 
----
 
 ## Requirements
 
@@ -16,7 +11,6 @@ Hujoel et al. bioRxiv, https://doi.org/10.1101/2024.11.25.625248
 - \~0.1 GB RAM
 - \~8 mins of computation for a 30x WGS CRAM file
 
----
 
 ## Installation guide
 
@@ -45,7 +39,6 @@ After installing libdeflate and HTSlib, the following command will compile the C
 g++ -O3 -fpermissive ExtractLongSTRs.cpp -o extractLongSTRs -I/path/to/htslib/ -L/path/to/htslib/ -L/path/to/libdeflate/ -lhts -lcurl -ldeflate -lz -lpthread
 ````
 
----
 
 ## Usage
 
@@ -67,7 +60,6 @@ wget ftp://ftp.1000genomes.ebi.ac.uk/vol1/ftp/technical/reference/GRCh38_referen
 
 Note that even for BAM input, a second input argument must be provided but will be ignored (so any input string can be supplied).
 
----
 
 ## Output Format
 
@@ -88,7 +80,6 @@ The output is a tab-delimited file with the following columns:
 
 The 3rd and subsequent columns are obtained directly from the CRAM/BAM file.
 
----
 
 ## Example
 
@@ -107,7 +98,6 @@ Sample output:
 Processed 811912061 reads; wrote 14871 to example_output_HG00118.tsv (493.074 sec)
 ```
 
----
 
 ## Configuration
 
@@ -117,7 +107,6 @@ int maxMismatches = 10;
 ```
 This can be edited in the `ExtractLongSTRs.cpp` source file if desired, and similarly, SAM flag filters can be modified as well. The program currently excludes secondary, supplementary, and QC-failed QC reads (but not duplicate reads, as in-repeat read (IRR) pairs are sometimes marked as duplicates).
 
----
 
 ## License
 
